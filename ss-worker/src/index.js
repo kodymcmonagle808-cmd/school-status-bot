@@ -7,7 +7,6 @@ import { getConfig } from './config.js';
 import { handleInteraction } from './interactions.js';
 import { doCheckAndPost } from './check.js';
 import { maybeSendMorningDigests } from './digest.js';
-import { maybeSendWeekAheadPreviews } from './weekahead.js';
 import { maybeSendHeadsUp } from './headsup.js';
 import { maybeSendBusAlerts } from './busalerts.js';
 import { checkNewMembersAndDM, checkLegacyJoinLogs } from './greeter.js';
@@ -663,7 +662,6 @@ export default {
       const watchers = [
         ['check', () => doCheckAndPost(env, { source: 'scheduled' })],
         ['digest', () => maybeSendMorningDigests(env)],
-        ['weekahead', () => maybeSendWeekAheadPreviews(env)],
         ['headsup', () => maybeSendHeadsUp(env)],
         ['busalerts', () => maybeSendBusAlerts(env)],
         ['greeter', () => checkNewMembersAndDM(env)],
